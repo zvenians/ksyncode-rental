@@ -15,6 +15,7 @@
       type="font/woff2"
       crossorigin
     />
+    <link rel="preload" as="font" href="anton.woff2" crossorigin />
     <link rel="stylesheet" href="style.css" />
     <script defer src="app.js"></script>
   </head>
@@ -23,19 +24,19 @@
       <section class="hero" id="awal">
         <img
           id="scene"
-          src="road.webp"
+          src="coast.webp"
           alt="Toyota Fortuner di jalan pesisir"
         />
         <header>
           <a class="logo" href="#awal"
-            ><svg viewBox="0 0 50 36" width="46" fill="#c2fc4b">
+            ><svg viewBox="0 0 50 36" width="46" fill="#f54a16">
               <path
                 d="M0 34 13 2h10L10 34zm15 0L28 2h10l-6 14L46 2h4L35 19l7 15H30l-5-11-4 11z"
               /></svg
             >ksyncode</a
           >
           <nav id="nav">
-            <a href="#awal">Beranda</a><a href="#armada">Armada</a
+            <a href="#armada">Daftar mobil</a
             ><button onclick="services()">Layanan</button
             ><button onclick="promo()">Promo</button
             ><a href="#bantuan">Bantuan</a>
@@ -46,27 +47,32 @@
             <i data-i="bars"></i>
           </button>
         </header>
-        <div class="intro">
-          <div class="tag"><span></span> RENTAL MOBIL BALIKPAPAN</div>
-          <h1>Mau ke mana<br />hari ini<span>?</span></h1>
-          <p>
-            Sewa mobil lepas kunci atau pakai sopir.<br />Kami antar sampai ke
-            lokasi kamu.
-          </p>
+        <div class="cover">
+          <h1 id="model">FORTUNER</h1>
+          <img src="coast.webp" alt="" id="roof" />
         </div>
+        <div class="place"><i data-i="pin"></i> Rental mobil · Balikpapan</div>
         <div class="rail">
+          <div class="spec">
+            <button id="featured" onclick="detail(slides[current][1])">
+              Toyota Fortuner <i data-i="open"></i>
+            </button>
+            <div id="specs">
+              7 kursi &nbsp; / &nbsp; Matic &nbsp; / &nbsp; Diesel
+            </div>
+          </div>
           <div class="pager">
             <button aria-label="Sebelumnya" onclick="slide(-1)">
               <i data-i="left"></i></button
+            ><span><b id="num">01</b> &nbsp;/&nbsp; 03</span
             ><button aria-label="Selanjutnya" onclick="slide(1)">
-              <i data-i="right"></i></button
-            ><b id="num">01</b>
-            <div class="track"><div id="line"></div></div>
-            03
+              <i data-i="right"></i>
+            </button>
           </div>
-          <button id="featured" onclick="detail(slides[current][1])">
-            Toyota Fortuner <i data-i="open"></i>
-          </button>
+          <div class="price">
+            <small id="rateLabel">Lepas kunci</small>
+            <div><b id="rate">Rp850.000</b> / hari</div>
+          </div>
         </div>
       </section>
       <form id="search">
@@ -93,19 +99,21 @@
       </form>
       <section id="armada">
         <div class="heading">
-          <h2>Pilih mobilmu<span>.</span></h2>
+          <h2>Garasi</h2>
           <button class="outline" onclick="filters()">
-            <i data-i="filter"></i> Filter & urutkan
+            <i data-i="filter"></i> Filter
           </button>
         </div>
         <div id="tabs"></div>
         <p id="status" aria-live="polite"></p>
-        <div id="list"></div>
+        <div class="garage">
+          <div id="list"></div>
+          <div id="display"></div>
+        </div>
       </section>
       <section id="bantuan">
         <div>
-          <div class="tag"><span></span> PANDUAN SEWA</div>
-          <h2>Sebelum<br />berangkat.</h2>
+          <h2>Tanya jawab</h2>
         </div>
         <div id="faq"></div>
       </section>

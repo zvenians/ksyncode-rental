@@ -95,28 +95,74 @@ const cars = [
   id,
 }));
 const slides = [
-  ["road", 0],
-  ["forest", 3],
-  ["airport", 4],
+  ["coast", 0],
+  ["plain", 3],
+  ["terminal", 4],
 ];
 let current = 0;
 function slide(step) {
   current = (current + step + 3) % 3;
   const [img, id] = slides[current],
     scene = $("scene");
-  scene.src = img + ".webp";
+  $("roof").src = scene.src = img + ".webp";
   scene.alt = cars[id].name;
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
-    scene.animate(
+  $("awal").dataset.model = img;
+  $("model").textContent = cars[id].name.split(" ").pop().toUpperCase();
+  $("specs").textContent =
+    cars[id].seats + " kursi   /   Matic   /   " + cars[id].fuel;
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    $("model").animate(
       [
-        { opacity: 0.5, scale: 1.04 },
-        { opacity: 1, scale: 1 },
+        { opacity: 0, translate: step * 45 + "px 0" },
+        { opacity: 1, translate: "0 0" },
       ],
-      { duration: 520 },
+      { duration: 420 },
     );
+  }
+  featuredRate();
   $("featured").innerHTML = cars[id].name + "<i>" + icon("open") + "</i>";
   $("num").textContent = "0" + (current + 1);
-  $("line").style.width = ((current + 1) * 100) / 3 + "%";
+}
+function featuredRate() {
+  $("rateLabel").textContent = svc.value;
+  $("rate").textContent = money(
+    cars[slides[current][1]].price + driver() * 200,
+  );
+}
+let finger;
+$("awal").addEventListener("touchstart", (e) => (finger = e.touches[0]), {
+  passive: true,
+});
+$("awal").addEventListener(
+  "touchend",
+  (e) => {
+    const t = e.changedTouches[0];
+    if (
+      finger &&
+      Math.abs(t.clientX - finger.clientX) > 55 &&
+      Math.abs(t.clientY - finger.clientY) < 45
+    )
+      slide(t.clientX < finger.clientX ? 1 : -1);
+  },
+  { passive: true },
+);
+let active = 0;
+function focusCar(id) {
+  active = id;
+  render();
+  const el = $("list").querySelector(".selected");
+  el?.focus({ preventScroll: true });
+  el?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+    $("display")
+      .querySelector(".photo")
+      ?.animate(
+        [
+          { opacity: 0, translate: "30px 0" },
+          { opacity: 1, translate: "0 0" },
+        ],
+        { duration: 370, easing: "ease-out" },
+      );
 }
 const places = [
   "Balikpapan",
@@ -134,7 +180,9 @@ const opt = (a, v) =>
     )
     .join("");
 $("place").innerHTML = opt(places, 0);
-const money = (x) => (x < 0 ? "−Rp" : "Rp") + Math.round(Math.abs(x) * 1000).toLocaleString("id-ID");
+const money = (x) =>
+  (x < 0 ? "−Rp" : "Rp") +
+  Math.round(Math.abs(x) * 1000).toLocaleString("id-ID");
 const day = 86400000,
   now = () => new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 16);
 const later = (x, n) =>
@@ -231,6 +279,7 @@ function pick(id) {
   render();
 }
 function render() {
+  featuredRate();
   $("compare").hidden = !comp.length;
   $("compare").textContent = "Bandingkan (" + comp.length + "/3)";
   $("tabs").innerHTML = [
@@ -270,17 +319,27 @@ function render() {
   if (editing)
     $("status").innerHTML +=
       " <button onclick=\"editing='';render()\">Batal ubah</button>";
+  const selected = result.find((c) => c.id === active) || result[0];
   $("list").innerHTML =
     result
-      .map((c) => {
-        const id = c.id;
-        return `<article class="car"><button aria-label="Detail ${c.name}" onclick="detail(${id})">${photo(id)}</button>
- <div><button class="title" onclick="detail(${id})">${c.name}</button><small>${c.seats} kursi · Matic · ${c.fuel}</small></div>
- <div><strong>${money(c.price + driver() * 200)}</strong><small>${busy(id) ? "Jadwal terisi" : "per hari"}</small></div>
- <div class="actions"><button aria-label="Favorit ${c.name}" aria-pressed="${fav.includes(id)}" class="${fav.includes(id) ? "fav" : ""}" onclick="like(${id})">${icon("heart")}</button><button aria-label="Bandingkan ${c.name}" aria-pressed="${comp.includes(id)}" class="${comp.includes(id) ? "picked" : ""}" onclick="pick(${id})">${icon("swap")}</button><button class="outline" aria-label="Pilih ${c.name}" onclick="detail(${id})">${icon("open")}</button></div></article>`;
-      })
+      .map(
+        (c, index) =>
+          `<button class="car ${c === selected ? "selected" : ""}" aria-pressed="${c === selected}" onclick="focusCar(${c.id})"><small>0${index + 1}</small><span class="title">${c.name}</span>${icon("right")}</button>`,
+      )
       .join("") ||
-    '<p>Belum ada mobil yang cocok. Coba kategori atau tanggal lain.</p><br><button class="outline" onclick="resetFilters()">Tampilkan semua mobil</button>';
+    '<div><p>Belum ada mobil yang cocok. Coba kategori atau tanggal lain.</p><br><button class="outline" onclick="resetFilters()">Tampilkan semua mobil</button></div>';
+  const display = $("display");
+  display.innerHTML = "";
+  if (!selected) return;
+  const c = selected,
+    id = c.id;
+  display.innerHTML = `<button class="preview" aria-label="Detail ${c.name}" onclick="detail(${id})">${photo(id)}</button>
+  <div class="heading"><h3>${c.name}</h3><strong>${money(c.price + driver() * 200)} / hari</strong></div>
+  <p>${c.seats} kursi · ${c.bags} koper · Matic · ${c.fuel}</p>
+  <small>${c.desc}</small>
+  <div class="actions"><button title="Favorit" aria-label="Favorit ${c.name}" aria-pressed="${fav.includes(id)}" class="${fav.includes(id) ? "fav" : ""}" onclick="like(${id})">${icon("heart")}</button>
+  <button title="Bandingkan" aria-label="Bandingkan ${c.name}" aria-pressed="${comp.includes(id)}" class="${comp.includes(id) ? "picked" : ""}" onclick="pick(${id})">${icon("swap")}</button>
+  <button class="btn" onclick="detail(${id})">${busy(id) ? "Jadwal terisi" : "Detail sewa"} ${icon("open")}</button></div>`;
 }
 const panel = $("panel");
 function show(title, body) {
