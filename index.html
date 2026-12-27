@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ksyncode | Rental Mobil Balikpapan</title>
+    <meta
+      name="description"
+      content="Bandingkan mobil, cek biaya sewa harian sampai bulanan, dan simulasikan penjemputan di Balikpapan. Demo rental mobil ksyncode."
+    />
+    <link
+      rel="preload"
+      href="font.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <section class="hero" id="awal">
+        <img
+          id="scene"
+          src="road.webp"
+          alt="Toyota Fortuner di jalan pesisir"
+        />
+        <header>
+          <a class="logo" href="#awal"
+            ><svg viewBox="0 0 50 36" width="46" fill="#c2fc4b">
+              <path
+                d="M0 34 13 2h10L10 34zm15 0L28 2h10l-6 14L46 2h4L35 19l7 15H30l-5-11-4 11z"
+              /></svg
+            >ksyncode</a
+          >
+          <nav id="nav">
+            <a href="#awal">Beranda</a><a href="#armada">Armada</a
+            ><button onclick="services()">Layanan</button
+            ><button onclick="promo()">Promo</button
+            ><a href="#bantuan">Bantuan</a>
+          </nav>
+          <button class="orders" onclick="historyView()">
+            <i data-i="ticket"></i>Pesanan saya</button
+          ><button id="menu" aria-label="Menu" aria-expanded="false">
+            <i data-i="bars"></i>
+          </button>
+        </header>
+        <div class="intro">
+          <div class="tag"><span></span> RENTAL MOBIL BALIKPAPAN</div>
+          <h1>Mau ke mana<br />hari ini<span>?</span></h1>
+          <p>
+            Sewa mobil lepas kunci atau pakai sopir.<br />Kami antar sampai ke
+            lokasi kamu.
+          </p>
+        </div>
+        <div class="rail">
+          <div class="pager">
+            <button aria-label="Sebelumnya" onclick="slide(-1)">
+              <i data-i="left"></i></button
+            ><button aria-label="Selanjutnya" onclick="slide(1)">
+              <i data-i="right"></i></button
+            ><b id="num">01</b>
+            <div class="track"><div id="line"></div></div>
+            03
+          </div>
+          <button id="featured" onclick="detail(slides[current][1])">
+            Toyota Fortuner <i data-i="open"></i>
+          </button>
+        </div>
+      </section>
+      <form id="search">
+        <label
+          ><i data-i="pin"></i><span>Lokasi ambil</span
+          ><select id="place"></select
+        ></label>
+        <label
+          ><i data-i="wheel"></i><span>Layanan</span
+          ><select id="service">
+            <option>Lepas kunci</option>
+            <option>Dengan sopir</option>
+          </select></label
+        >
+        <label
+          ><i data-i="date"></i><span>Mulai sewa</span><b id="fromText"></b
+          ><input type="datetime-local" id="start" required
+        /></label>
+        <label
+          ><i data-i="date"></i><span>Selesai sewa</span><b id="toText"></b
+          ><input type="datetime-local" id="end" required
+        /></label>
+        <button class="btn"><i data-i="find"></i>Cari mobil</button>
+      </form>
+      <section id="armada">
+        <div class="heading">
+          <h2>Pilih mobilmu<span>.</span></h2>
+          <button class="outline" onclick="filters()">
+            <i data-i="filter"></i> Filter & urutkan
+          </button>
+        </div>
+        <div id="tabs"></div>
+        <p id="status" aria-live="polite"></p>
+        <div id="list"></div>
+      </section>
+      <section id="bantuan">
+        <div>
+          <div class="tag"><span></span> PANDUAN SEWA</div>
+          <h2>Sebelum<br />berangkat.</h2>
+        </div>
+        <div id="faq"></div>
+      </section>
+    </main>
+    <footer>
+      <strong>ksyncode</strong
+      ><span>Demo portofolio · Balikpapan, Kalimantan Timur</span
+      ><button onclick="privacy()">Privasi</button><a href="#awal">Ke atas ↑</a>
+    </footer>
+    <button class="btn" hidden id="compare" onclick="compareView()"></button>
+    <dialog id="panel">
+      <button id="close" aria-label="Tutup" onclick="panel.close()">×</button>
+      <div id="content"></div>
+    </dialog>
+  </body>
+</html>
